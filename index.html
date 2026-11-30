@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BarGig Planner">
   <meta name="description" content="Planner offline pentru campania Facebook BarGig, decembrie 2026.">
   <title>BarGig — Planner 30 zile</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="install.css">
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +22,7 @@
       <span><strong>BarGig</strong><small>Planner Facebook · 30 zile</small></span>
     </a>
     <div class="top-actions">
+      <button class="ghost" id="installBtn">Instalează aplicația</button>
       <button class="ghost" id="backupBtn">Exportă progresul</button>
       <label class="ghost file-btn">Importă progresul<input id="importInput" type="file" accept="application/json"></label>
       <button class="primary" id="todayBtn">Mergi la următoarea zi</button>
@@ -73,6 +79,18 @@
     <div class="day-progress"><div><span id="dayProgressBar"></span></div><strong id="dayProgressText"></strong></div>
     <div id="dialogPosts" class="dialog-posts"></div>
     <label class="day-notes">Notițe pentru această zi<textarea id="dayNotes" rows="3" placeholder="Ex.: fotografia pentru postarea 2 vine de la…"></textarea></label>
+  </dialog>
+
+  <dialog id="installDialog" class="install-dialog">
+    <button class="icon-btn install-close" aria-label="Închide">×</button>
+    <span class="install-logo">BG</span>
+    <p class="eyebrow">Instalare pe telefon sau tabletă</p>
+    <h2>Adaugă BarGig Planner pe ecranul principal</h2>
+    <div class="install-steps">
+      <section><strong>iPhone și iPad · Safari</strong><p>Apasă butonul <b>Partajare</b>, apoi alege <b>Adăugați la ecranul principal</b> și confirmă.</p></section>
+      <section><strong>Android · Chrome</strong><p>Apasă meniul cu trei puncte, apoi <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul principal</b>.</p></section>
+    </div>
+    <p class="install-note">După prima deschidere, aplicația și calendarul rămân disponibile și fără internet.</p>
   </dialog>
 
   <template id="postTemplate">

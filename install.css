@@ -1,0 +1,23 @@
+.install-dialog {
+  width: min(610px, calc(100vw - 28px));
+  border: 0;
+  border-radius: 20px;
+  padding: 30px;
+  background: #fff;
+  color: #101d2f;
+  box-shadow: 0 24px 80px rgba(16, 29, 47, .3);
+}
+.install-dialog::backdrop { background: rgba(16, 29, 47, .68); backdrop-filter: blur(4px); }
+.install-close { float: right; }
+.install-logo { width: 62px; height: 62px; border-radius: 17px; background: #101d2f; color: #fff; display: grid; place-items: center; font-size: 1.35rem; font-weight: 850; margin-bottom: 20px; }
+.install-dialog h2 { font-size: 1.75rem; line-height: 1.12; letter-spacing: -.03em; margin: 0 0 20px; max-width: 470px; }
+.install-steps { display: grid; gap: 10px; }
+.install-steps section { background: #f5f7fa; border: 1px solid #dfe4ea; border-radius: 12px; padding: 15px; }
+.install-steps strong { font-size: .92rem; }
+.install-steps p { margin: 6px 0 0; color: #475467; line-height: 1.5; font-size: .88rem; }
+.install-note { margin: 18px 0 0; color: #667085; font-size: .82rem; }
+@media (max-width: 680px) {
+  #installBtn { display: inline-block !important; padding: 9px 10px; font-size: .73rem; }
+  .install-dialog { padding: 22px; }
+  .install-dialog h2 { font-size: 1.45rem; }
+}

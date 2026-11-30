@@ -14,7 +14,7 @@
   ];
   const $=s=>document.querySelector(s);
   const els={grid:$('#dayGrid'),list:$('#postList'),dialog:$('#dayDialog'),dialogPosts:$('#dialogPosts'),template:$('#postTemplate'),search:$('#searchInput'),city:$('#cityFilter'),status:$('#statusFilter')};
-  let state=loadState(),activeDay=null,view='calendar';
+  let state=loadState(),activeDay=null,view='calendar',installPrompt=null;
 
   function defaultPost(){return{status:'todo',tasks:Object.fromEntries(TASKS.map(([k])=>[k,false])),link:'',notes:''}}
   function loadState(){
@@ -90,6 +90,11 @@
   $('#calendarViewBtn').addEventListener('click',()=>{view='calendar';$('#calendarView').classList.remove('hidden');$('#listView').classList.add('hidden');$('#calendarViewBtn').classList.add('active');$('#listViewBtn').classList.remove('active')});
   $('#listViewBtn').addEventListener('click',()=>{view='list';$('#listView').classList.remove('hidden');$('#calendarView').classList.add('hidden');$('#listViewBtn').classList.add('active');$('#calendarViewBtn').classList.remove('active')});
   $('#closeDialog').addEventListener('click',()=>els.dialog.close());els.dialog.addEventListener('close',()=>{document.body.style.overflow='';activeDay=null});els.dialog.addEventListener('click',e=>{if(e.target===els.dialog)els.dialog.close()});
+  const installDialog=$('#installDialog');
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+  $('#installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else installDialog.showModal()});
+  installDialog.querySelector('.install-close').addEventListener('click',()=>installDialog.close());
+  installDialog.addEventListener('click',e=>{if(e.target===installDialog)installDialog.close()});
   $('#dayNotes').addEventListener('input',e=>{if(activeDay){state.dayNotes[activeDay]=e.target.value;save()}});$('#todayBtn').addEventListener('click',nextIncomplete);$('#backupBtn').addEventListener('click',exportBackup);$('#importInput').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='' });
   if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
   render();
