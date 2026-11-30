@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2f">
+  <meta name="description" content="Planner offline pentru campania Facebook BarGig, decembrie 2026.">
+  <title>BarGig — Planner 30 zile</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BarGig Planner">
+      <span class="brand-mark">BG</span>
+      <span><strong>BarGig</strong><small>Planner Facebook · 30 zile</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="ghost" id="backupBtn">Exportă progresul</button>
+      <label class="ghost file-btn">Importă progresul<input id="importInput" type="file" accept="application/json"></label>
+      <button class="primary" id="todayBtn">Mergi la următoarea zi</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Campanie 1–30 decembrie 2026</p>
+        <h1>Planul tău zilnic, fără taskuri uitate.</h1>
+        <p class="hero-copy">90 de postări, 10 orașe și un singur loc în care urmărești pregătirea, publicarea și rezultatele.</p>
+      </div>
+      <div class="hero-progress" aria-label="Progres total">
+        <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
+        <div><strong id="doneCount">0 din 90</strong><small>postări finalizate</small></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Rezumat">
+      <article><span class="stat-icon blue">✓</span><div><strong id="tasksDone">0</strong><small>pași bifați</small></div></article>
+      <article><span class="stat-icon orange">◷</span><div><strong id="nextTime">—</strong><small>următoarea oră</small></div></article>
+      <article><span class="stat-icon purple">⌖</span><div><strong>10</strong><small>orașe în rotație</small></div></article>
+      <article><span class="stat-icon green">↗</span><div><strong id="publishedCount">0</strong><small>postări publicate</small></div></article>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Caută oraș, grup, temă sau text…"></div>
+      <select id="cityFilter" aria-label="Filtrează după oraș"><option value="">Toate orașele</option></select>
+      <select id="statusFilter" aria-label="Filtrează după status">
+        <option value="">Toate statusurile</option><option value="todo">De făcut</option><option value="ready">Pregătite</option><option value="published">Publicate</option><option value="done">Finalizate</option>
+      </select>
+      <div class="view-switch" role="group" aria-label="Mod afișare">
+        <button id="calendarViewBtn" class="active">Calendar</button><button id="listViewBtn">Listă</button>
+      </div>
+    </section>
+
+    <section id="calendarView" class="calendar-view">
+      <div class="section-heading"><div><p class="eyebrow">Calendar zilnic</p><h2>Ziua 1 — Ziua 30</h2></div><p id="visibleSummary">30 de zile · 90 de postări</p></div>
+      <div id="dayGrid" class="day-grid"></div>
+    </section>
+
+    <section id="listView" class="list-view hidden">
+      <div class="section-heading"><div><p class="eyebrow">Toate postările</p><h2>Listă operațională</h2></div></div>
+      <div id="postList" class="post-list"></div>
+    </section>
+  </main>
+
+  <dialog id="dayDialog" class="day-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow" id="dialogDate"></p><h2 id="dialogTitle"></h2><p id="dialogCities"></p></div>
+      <button class="icon-btn" id="closeDialog" aria-label="Închide">×</button>
+    </div>
+    <div class="day-progress"><div><span id="dayProgressBar"></span></div><strong id="dayProgressText"></strong></div>
+    <div id="dialogPosts" class="dialog-posts"></div>
+    <label class="day-notes">Notițe pentru această zi<textarea id="dayNotes" rows="3" placeholder="Ex.: fotografia pentru postarea 2 vine de la…"></textarea></label>
+  </dialog>
+
+  <template id="postTemplate">
+    <article class="post-card-detail">
+      <header><div class="time-badge"></div><div><p class="post-kicker"></p><h3></h3></div><select class="post-status" aria-label="Status postare"><option value="todo">De făcut</option><option value="ready">Pregătită</option><option value="published">Publicată</option><option value="done">Finalizată</option></select></header>
+      <div class="post-meta"></div>
+      <div class="task-list"></div>
+      <details><summary>Conținutul complet al postării</summary><div class="content-sections"></div></details>
+      <div class="tracking-grid">
+        <label>Link postare<input class="post-link" type="url" placeholder="Lipește linkul după publicare"></label>
+        <label>Observații<textarea class="post-notes" rows="2" placeholder="Ce a mers, ce trebuie urmărit…"></textarea></label>
+      </div>
+    </article>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
